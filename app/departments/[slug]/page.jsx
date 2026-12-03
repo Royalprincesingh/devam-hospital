@@ -1,9 +1,11 @@
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import Icon from '../../../components/Icon';
-import {ContactBlock} from '../../../components/Site';
-import {services,pageMeta} from '../../../lib/hospital';
+import {Button,ContactBlock} from '../../../components/Site';
+import {care} from '../../../lib/care';
+import {pageMeta,phone} from '../../../lib/hospital';
+import s from '../../../components/CareDirectory.module.css';
 export const dynamicParams=false;
-export function generateStaticParams(){return services.map(([slug])=>({slug}))}
-export async function generateMetadata({params}){const {slug}=await params;const s=services.find(x=>x[0]===slug);return s?pageMeta((s[1]+' '+s[2]).trim()+' in Dubagga, Lucknow','Enquire about '+s[1]+' at Devam Hospital, Hardoi Road, Lucknow. Call 6392500320.','/departments/'+slug):{}}
-export default async function Page({params}){const {slug}=await params;const s=services.find(x=>x[0]===slug);if(!s)notFound();const title=(s[1]+' '+s[2]).trim();return <div className="wrap interior"><Link href="/departments">← All departments</Link><div className="department-intro"><Icon name={s[3]} size={58}/><h1>{title} in Lucknow</h1><p>Contact Devam Hospital in Dubagga, Hardoi Road, Lucknow to enquire about {title.toLowerCase()}, clinical consultation, and current availability.</p></div><ContactBlock/></div>}
+export function generateStaticParams(){return care.map(({slug})=>({slug}))}
+export async function generateMetadata({params}){const {slug}=await params;const item=care.find(x=>x.slug===slug);return item?pageMeta(item.title+' in Dubagga, Lucknow',item.description+' Devam Hospital, Hardoi Road, Lucknow.','/departments/'+slug):{}}
+export default async function Page({params}){const {slug}=await params;const item=care.find(x=>x.slug===slug);if(!item)notFound();return <div className="wrap interior"><nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/departments">Departments</Link> / {item.title}</nav><div className="department-intro"><p className="eyebrow">DEVAM HOSPITAL · {item.category==='facility'?'HOSPITAL FACILITY':'SPECIALTY ENQUIRY'}</p><h1>{item.title} in Lucknow</h1><div className={s.leadership}><span className={s.icon}><Icon name={item.icon} size={40}/></span><div><h2>{item.focus}</h2><span>Dubagga, Hardoi Road, Lucknow</span></div><Button href={phone()} icon="phone">Call Reception</Button></div><h2>About this service</h2><p style={{maxWidth:'78ch',margin:'12px 0 24px'}}>{item.description}</p><div className="actions"><Button href="/appointment" icon="calendar">Appointment enquiry</Button><Button href="/contact" icon="pin" secondary>Get directions</Button></div></div><ContactBlock/><h2>Explore other departments</h2><div className="doctor-grid">{care.filter(x=>x.slug!==slug&&x.category===item.category).slice(0,4).map(x=><Link key={x.slug} href={'/departments/'+x.slug}><Icon name={x.icon}/><strong>{x.title}</strong><span>View details →</span></Link>)}</div></div>}
