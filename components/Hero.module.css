@@ -23,3 +23,35 @@
 
 @media(max-width:1050px){.copy{grid-row:1}.building{grid-row:2;grid-column:1}.reception{grid-row:2;grid-column:2}}
 @media(max-width:650px){.reception{height:auto;aspect-ratio:520/330;align-self:center}.building{height:195px}}
+
+/* Keep the entire text column on a calm, readable background.
+   The original photo assets, wave geometry and mobile image layout are preserved. */
+.copy{min-width:0}
+.copy h1{white-space:normal;overflow-wrap:normal;text-wrap:balance}
+.pill{max-width:100%;row-gap:9px}
+@media(min-width:1051px){
+  .stage{isolation:isolate;align-items:center}
+  .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#f7fbfe 0%,#eff7ff 39%,rgba(239,247,255,.97) 46%,rgba(239,247,255,.78) 49%,rgba(239,247,255,.25) 55%,rgba(239,247,255,0) 64%)}
+  .copy{margin-left:5.2%;width:42%;max-width:920px;padding-top:clamp(36px,3.1vw,68px);padding-bottom:clamp(58px,4.3vw,96px)}
+  .copy h1{font-size:clamp(37px,3.85vw,82px);line-height:1.08;letter-spacing:-.035em;text-wrap:initial;color:#0b1f47}
+  .copy h1 em{color:#0068ed}
+  .copy h2{font-size:clamp(18px,1.6vw,33px);line-height:1.25;color:#0b1f47}
+  .kicker{font-size:clamp(12px,1.18vw,25px)}
+  .kicker span{flex:0 1 54px;min-width:12px}
+  .description{font-size:clamp(14px,1.15vw,25px)}
+  .pill{font-size:clamp(12px,1.05vw,23px);padding:11px 9px}
+  .pill a{padding-inline:clamp(6px,.7vw,15px)}
+  .building{left:46%;width:37%;z-index:0;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent)}
+  .reception{right:1%;width:30%;top:50%;transform:translateY(-50%)}
+  .actions{gap:12px}
+  .actions :global(.btn){min-width:0;padding-inline:clamp(13px,1.5vw,26px)}
+  .actions :global(.btn:first-child),.actions :global(.btn.outline){min-width:0}
+}
+@media(max-width:1050px){
+  .copy h1{text-wrap:initial}
+  .pill{white-space:normal}
+}
+@media(max-width:650px){
+  .copy h1{font-size:clamp(32px,8.4vw,52px);line-height:1.12}
+  .pill{row-gap:8px}
+}
