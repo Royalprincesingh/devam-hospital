@@ -27,7 +27,7 @@ export default function Hero(){
        <svg viewBox="0 0 520 330" preserveAspectRatio="none" className={styles.frame} role="img" aria-label="Enhanced view of Devam Hospital reception with golden lettering">
          <defs><clipPath id="devam-reception-frame"><path d="M113 2 H486 Q518 2 518 34 V296 Q518 328 486 328 H38 Q2 328 8 292 L68 39 Q77 2 113 2Z"/></clipPath></defs>
          <image href="/images/reception-4k.webp" width="520" height="330" preserveAspectRatio="xMidYMid slice" clipPath="url(#devam-reception-frame)"/>
-         <path d="M113 2 H486 Q518 2 518 34 V296 Q518 328 486 328 H38 Q2 328 8 292 L68 39 Q77 2 113 2Z" fill="none" stroke="rgba(56,189,248,0.65)" strokeWidth="3.5"/>
+         <path d="M113 2 H486 Q518 2 518 34 V296 Q518 328 486 328 H38 Q2 328 8 292 L68 39 Q77 2 113 2Z" fill="none" stroke="white" strokeWidth="4"/>
        </svg>
      </div>
      <p className={styles.photoNote}>Enhanced reference photographs</p>
