@@ -1,0 +1,2 @@
+# Doctor portraits
+Use only authorized real portraits, not AI-generated people. Match each image to the hospital-approved roster in lib/doctors.js. Place files here as 01.webp through 09.webp, set the corresponding photo field to '/images/doctors/01.webp' etc., and set verified to true only after the hospital confirms name, credentials, affiliation and portrait. Unconfigured entries intentionally show a neutral SVG photo slot.
