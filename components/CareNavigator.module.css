@@ -70,3 +70,15 @@
 @media(max-width:1100px){.resultsGrid{grid-template-columns:1fr}.careCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.shell{padding:18px 14px;border-radius:22px}.careCards{grid-template-columns:1fr}.careColumn,.docColumn{padding:14px}}
 @media(prefers-reduced-motion:reduce){.pulseDot,.urgentPulse{animation:none}.urgentChip,.careCard,.docRow{transition:none}.urgentChip:hover,.careCard:hover,.docRow:hover{transform:none}}
+
+@media(max-width:650px){
+ .shell{padding:16px 12px;border-radius:18px}
+ .resultsGrid,.careCards{grid-template-columns:minmax(0,1fr)}
+ .careColumn,.docColumn{padding:11px;min-width:0}
+ .topRow h2{font-size:25px}
+ .urgentChip{min-height:44px}
+ .tab,.tabActive,.quickTag,.quickActive,.clearBtn{min-height:42px}
+ .searchBox{padding:10px;min-width:0}
+ .docRow strong,.docRow span{white-space:normal;overflow-wrap:break-word}
+ .cardLink,.docFooter a{min-height:44px}
+}
