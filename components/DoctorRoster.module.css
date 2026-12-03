@@ -14,3 +14,5 @@
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait,.featuredPortrait{height:180px}}
 @media(max-width:440px){.grid{grid-template-columns:1fr;max-width:360px;margin-inline:auto}.portrait,.featuredPortrait{height:200px}}
+
+.homeGrid{display:grid;grid-template-columns:minmax(0,320px);justify-content:start;gap:16px}.homeGrid .portrait{height:220px}.homeGrid .card{max-width:320px;width:100%}@media(max-width:650px){.homeGrid{grid-template-columns:minmax(0,320px);justify-content:center}.homeGrid .portrait{height:210px}}
