@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "setup:admin": "node scripts/setup-admin.mjs",
+    "test:appointments": "node --experimental-default-type=module --test tests/appointments.test.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",

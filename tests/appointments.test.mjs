@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {randomBytes} from 'node:crypto';
+import {validateAppointment,todayInIndia} from '../lib/appointment-validation.js';
+import {createAppointment,listAppointments,updateAppointment,removeAppointment} from '../lib/server/appointment-store.js';
+const valid={name:'Test Patient',mobile:'9876543210',service:'icu',doctor:'',date:todayInIndia(),timing:'Flexible',consent:true};
+test('validation rejects invalid mobile, service, date, doctor and missing consent',()=>{assert.ok(validateAppointment(valid).value);for(const patch of [{mobile:'123'},{service:'unknown'},{date:'2000-01-01'},{date:'2026-02-30'},{doctor:'01'},{consent:false}])assert.ok(validateAppointment({...valid,...patch}).error)});
+test('encrypted appointment lifecycle and duplicate protection',async()=>{const dir=await mkdtemp(path.join(tmpdir(),'devam-test-'));process.env.APPOINTMENT_DATA_DIR=dir;process.env.APPOINTMENT_DATA_KEY=randomBytes(32).toString('hex');try{const input=validateAppointment(valid).value;const [a,b]=await Promise.all([createAppointment(input),createAppointment(input)]);assert.ok(a.reference);assert.equal(b.duplicate,true);assert.equal(b.reference,null);const rows=await listAppointments();assert.equal(rows.length,1);assert.equal(rows[0].status,'Pending');const raw=await readFile(path.join(dir,'appointments.enc'),'utf8');assert.equal(raw.includes(valid.name),false);assert.equal(raw.includes(valid.mobile),false);assert.equal(await removeAppointment(rows[0].id),'invalid');assert.equal(await updateAppointment(rows[0].id,'Completed'),'invalid');assert.equal(await updateAppointment(rows[0].id,'Confirmed'),true);assert.equal(await updateAppointment(rows[0].id,'Completed'),true);assert.equal(await removeAppointment(rows[0].id),true);assert.deepEqual(await listAppointments(),[])}finally{await rm(dir,{recursive:true,force:true})}});
