@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function NotFound(){return <div className="wrap interior"><h1>Page not found</h1><Link href="/">Return to homepage</Link></div>}

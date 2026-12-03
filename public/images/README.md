@@ -1,0 +1,1 @@
+Required image assets (not embedded as a whole-page screenshot): logo.webp, building-4k.webp, reception-4k.webp, original-building.webp, original-reception.webp. Extract the supplied asset archive at the repository root. The 4K images are enhanced/upscaled illustrations, not native 4K photography. Original photos are supplied separately for the gallery.
