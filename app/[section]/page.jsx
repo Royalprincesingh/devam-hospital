@@ -1,4 +1,5 @@
 import {notFound} from 'next/navigation';
+import {CareHighlights,EmergencyBanner,TreatmentLinks,VisitGuide,FAQ,GalleryPreview} from '../../components/PatientContent';
 import {CareDirectory,DoctorDirectory} from '../../components/CareDirectory';
 import {Button,ContactBlock,ServiceCards} from '../../components/Site';
 import {hospital,sections,services,pageMeta,phone} from '../../lib/hospital';
@@ -13,5 +14,13 @@ export default async function Section({params}){const {section}=await params;if(
 {section==='doctors'&&<><DoctorDirectory/><ContactBlock/></>}
 {section==='gallery'&&<div className="gallery">{[['original-building.webp','Hospital exterior'],['original-reception.webp','Reception area']].map(([f,t])=><figure key={f}><img src={'/images/'+f} alt={t+' at Devam Hospital, Lucknow'} loading="lazy"/><figcaption>{t} — original photograph</figcaption></figure>)}</div>}
 {['contact','appointment','emergency'].includes(section)&&<><p>{section==='appointment'?'Request an appointment by calling reception. The hospital must confirm appointment availability.':section==='emergency'?'For urgent assistance call the hospital directly. Do not wait for an online response.':'Visit or contact the hospital using the information below.'}</p><div className="numbers">{hospital.phones.map(p=><Button key={p} href={phone(p)} icon="phone">+91 {p}</Button>)}</div><ContactBlock/>{section==='contact'&&<iframe title="Devam Hospital map, Dubagga, Lucknow" className="map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=26.876223,80.8556101&z=16&output=embed"/>}</>}
+{section==='about'&&<><CareHighlights/><VisitGuide/><EmergencyBanner/><FAQ/></>}
+{section==='departments'&&<><TreatmentLinks/><VisitGuide/></>}
+{section==='facilities'&&<><EmergencyBanner/><VisitGuide/><FAQ/></>}
+{section==='doctors'&&<VisitGuide/>}
+{section==='appointment'&&<><VisitGuide/><FAQ/></>}
+{section==='emergency'&&<><EmergencyBanner/><CareHighlights/></>}
+{section==='contact'&&<FAQ/>}
+{section==='gallery'&&<><p>Explore original photographs of the hospital exterior and reception. Additional facility photographs will be added when available.</p><CareHighlights/></>}
 {section==='privacy'&&<p>This informational website does not collect patient data through online forms. Phone calls are made directly to the hospital. The contact page embeds Google Maps, which is subject to Google's privacy terms. Do not send medical records through unverified channels.</p>}
 </div>}
