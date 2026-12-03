@@ -51,3 +51,29 @@
 @media(max-width:960px){.showcase{grid-template-columns:1fr}.spotlightCard{max-width:460px;width:100%}}
 @media(max-width:600px){.panel{padding:16px}.specialistGrid{grid-template-columns:1fr}.spotlightActions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.spotlightCard,.specialistTile,.tileArrow,.primaryAction,.secondaryAction,.helplineChip{transition:none}.spotlightCard:hover,.specialistTile:hover{transform:none}.specialistTile:hover .tileArrow{transform:none}}
+
+
+@media(max-width:650px){
+ .showcase{grid-template-columns:minmax(0,1fr);gap:14px}
+ .spotlightCard{max-width:none;border-radius:17px}
+ .spotlightCard .spotlightPortrait{aspect-ratio:4/3;max-height:285px}
+ .spotlightCard .spotlightPortrait img{object-fit:contain;object-position:center}
+ .spotlightBody{padding:16px}
+ .spotlightBody h3{font-size:23px}
+ .spotlightActions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .primaryAction,.secondaryAction,.buttons a{min-height:44px;padding:9px 6px;text-align:center;font-size:12px}
+ .panel{min-width:0;padding:14px;border-radius:17px;gap:12px}
+ .panelHead,.panelFoot{gap:12px}
+ .leaderBox{min-width:0}
+ .leaderBox h3{font-size:16px;line-height:1.4}
+ .helplineChip{min-height:44px;max-width:100%;white-space:normal}
+ .specialistGrid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .specialistTile{padding:11px;min-height:68px}
+ .tileContent strong,.tileQual{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+ .panelLink{min-height:44px;white-space:normal}
+ .grid{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;gap:14px}
+ .card{border-radius:16px}
+ .portrait,.featuredPortrait{height:220px}
+ .search{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .search input{width:100%;max-width:none;min-height:46px}
+}

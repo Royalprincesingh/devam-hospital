@@ -94,3 +94,29 @@
 @media(max-width:350px){
   .photoGrid button>span{align-items:flex-start;flex-direction:column;gap:6px}
 }
+
+
+@media(max-width:650px){
+ .block{padding:26px 0}
+ .heading{margin-bottom:18px}
+ .heading h2,.finder h2,.checkPanel h2{font-size:clamp(23px,6.5vw,30px);text-wrap:balance;line-height:1.2}
+ .finder,.navigator,.checkPanel{grid-template-columns:minmax(0,1fr);gap:16px}
+ .finder,.checkPanel{padding:15px;border-radius:19px}
+ .finderIntro,.finderResults,.checkPanel>div{min-width:0}
+ .search{padding:11px 10px;margin:16px 0 12px}
+ .search input{width:0}
+ .search button{min-width:32px;min-height:36px}
+ .quick button,.filter button{min-height:42px}
+ .finderResults{padding:11px}
+ .results a{padding:9px;gap:9px;min-height:58px}
+ .results strong{font-size:14px}
+ .smallIcon{width:37px;height:37px}
+ .pathways{grid-template-columns:minmax(0,1fr);gap:8px}
+ .pathways button{min-height:66px}
+ .carePanel{min-height:0;border-radius:19px;padding:20px}
+ .carePanel h3{font-size:27px;color:#fff}
+ .panelLinks a,.textLink{min-height:44px}
+ .panelLinks a{color:#fff}
+ .checkItems label{min-height:48px}
+ .reset{min-height:44px}
+}
