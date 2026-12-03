@@ -6,9 +6,9 @@ import styles from './Hero.module.css';
 export default function Hero(){
  return <section className={styles.hero} aria-labelledby="hero-title">
    <svg className={styles.waves} viewBox="0 0 1536 490" preserveAspectRatio="none" aria-hidden="true">
-     <path d="M0 250 C155 438 470 485 830 442 S1330 80 1536 0 L1536 70 C1365 165 1310 452 1000 490 H0Z" fill="#49b4ed" opacity=".25"/>
+     <path d="M0 250 C155 438 470 485 830 442 S1330 80 1536 0 L1536 70 C1365 165 1310 452 1000 490 H0Z" fill="#2077e9" opacity=".25"/>
      <path d="M0 378 C230 470 420 465 710 458 S1210 270 1536 120 V245 C1300 330 1280 460 1100 490 H0Z" fill="#fff" opacity=".45"/>
-     <path d="M1536 0 C1360 25 1280 290 1050 410 L1536 490Z" fill="#087ebf" opacity=".22"/>
+     <path d="M1536 0 C1360 25 1280 290 1050 410 L1536 490Z" fill="#095dcb" opacity=".22"/>
      <g fill="#fff" opacity=".13"><path d="M610 36h12v-12h12v12h12v12h-12v12h-12V48h-12z"/><path d="M1480 429h18v-18h18v18h18v18h-18v18h-18v-18h-18z"/></g>
    </svg>
    <div className={styles.stage}>
