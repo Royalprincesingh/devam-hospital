@@ -34,7 +34,8 @@
 .specialistGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;flex:1}
 .specialistTile{display:flex;align-items:center;gap:11px;padding:12px;border-radius:15px;background:#fff;border:1px solid #e4edf7;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;min-width:0}
 .specialistTile:hover,.specialistTile:focus-visible{transform:translateY(-2px);border-color:#7ba6df;box-shadow:0 8px 20px rgba(8,95,153,.1)}
-.tileIcon{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f4f9fe,#deecfc);color:#0068ed;display:grid;place-items:center;flex-shrink:0}
+.tileIcon{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f4f9fe,#deecfc);color:#0068ed;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
+.tileAvatar{width:100%;height:100%;object-fit:cover;object-position:center top}
 .tileContent{display:flex;flex-direction:column;min-width:0;flex:1}
 .tileDept{font-size:11px;font-weight:800;color:#0068ed;line-height:1.25}
 .tileContent strong{font-size:14px;color:#0b1f47;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}

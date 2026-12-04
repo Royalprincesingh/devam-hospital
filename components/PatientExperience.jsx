@@ -3,6 +3,7 @@ import {useState,useId,useEffect,useRef} from 'react';
 import Link from 'next/link';
 import Icon from './Icon';
 import {care} from '../lib/care';
+import {defaultGallery} from '../lib/gallery';
 import {hospital,phone} from '../lib/hospital';
 import s from './PatientExperience.module.css';
 
@@ -20,10 +21,6 @@ const checklist=[
  ['medicines','Prepare a current medication list'],
  ['documents','Check required identification and admission documents'],
  ['travel','Plan the route and transport to the hospital']
-];
-const photos=[
- {src:'/images/original-building.webp',title:'Hospital Exterior',description:'Devam Hospital at M.J.H Plaza, Hardoi Road, Dubagga, Lucknow.'},
- {src:'/images/original-reception.webp',title:'Hospital Reception',description:'The reception area shown in the hospital-supplied original photograph.'}
 ];
 function Heading({eyebrow,title,children}){return <div className={s.heading}><p>{eyebrow}</p><h2>{title}</h2>{children&&<span>{children}</span>}</div>}
 export function PatientFinder(){
@@ -44,7 +41,19 @@ export function VisitChecklist(){
  return <section className={s.block}><div className={s.checkPanel}><div><p className={s.eyebrow}>BEFORE YOU ARRIVE</p><h2>Make your hospital visit easier.</h2><p>Use this interactive checklist to prepare for your visit. No personal information is requested or saved.</p><div className={s.progressRow}><span>{count} of {checklist.length} completed</span><strong>{Math.round(count/checklist.length*100)}%</strong></div><div className={s.progress} role="progressbar" aria-label="Visit checklist progress" aria-valuemin={0} aria-valuemax={checklist.length} aria-valuenow={count}><span style={{width:count/checklist.length*100+'%'}}/></div><a href={hospital.map} className={s.textLink}><Icon name="pin" size={19}/> Get directions to Devam Hospital</a></div><div className={s.checkItems}>{checklist.map(([id,label])=><label key={id}><input type="checkbox" checked={checked.includes(id)} onChange={e=>setChecked(old=>e.target.checked?[...old,id]:old.filter(x=>x!==id))}/><span>{label}</span></label>)}<button type="button" className={s.reset} onClick={()=>setChecked([])}>Reset checklist</button></div></div></section>
 }
 export function HospitalPhotoTour(){
+ const [photos,setPhotos]=useState(defaultGallery);
  const [index,setIndex]=useState(null);const dialog=useRef(null);
- useEffect(()=>{if(index!==null&&!dialog.current?.open)dialog.current?.showModal();if(index===null&&dialog.current?.open)dialog.current.close()},[index]);
- return <section className={s.block}><Heading eyebrow="A CLOSER LOOK" title="Explore Devam Hospital">View the original hospital exterior and reception photographs.</Heading><div className={s.photoGrid}>{photos.map((p,i)=><button type="button" key={p.src} onClick={()=>setIndex(i)}><img src={p.src} alt={p.title} loading="lazy"/><span><strong>{p.title}</strong><small>View full photo ↗</small></span></button>)}</div><dialog ref={dialog} className={s.dialog} onClose={()=>setIndex(null)} onCancel={()=>setIndex(null)} onClick={e=>{if(e.target===e.currentTarget)setIndex(null)}}>{index!==null&&<div className={s.dialogBody}><button type="button" className={s.close} aria-label="Close gallery" onClick={()=>setIndex(null)}>×</button><img src={photos[index].src} alt={photos[index].title}/><div className={s.dialogCaption}><button type="button" aria-label="Previous photograph" onClick={()=>setIndex(i=>(i+photos.length-1)%photos.length)}>←</button><div><strong>{photos[index].title}</strong><p>{photos[index].description}</p></div><button type="button" aria-label="Next photograph" onClick={()=>setIndex(i=>(i+1)%photos.length)}>→</button></div></div>}</dialog></section>
+ useEffect(()=>{
+  let active=true;
+  fetch('/api/media/content',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+   if(active&&data&&Array.isArray(data.gallery))setPhotos(data.gallery);
+  }).catch(()=>{});
+  return()=>{active=false};
+ },[]);
+ useEffect(()=>{
+  if(index!==null&&index>=photos.length){setIndex(null);return}
+  if(index!==null&&!dialog.current?.open)dialog.current?.showModal();
+  if(index===null&&dialog.current?.open)dialog.current.close();
+ },[index,photos.length]);
+ return <section className={s.block}><Heading eyebrow="A CLOSER LOOK" title="Explore Devam Hospital">View hospital exterior, reception and facility photographs.</Heading>{photos.length?<div className={s.photoGrid}>{photos.map((p,i)=><button type="button" key={p.id||p.src} onClick={()=>setIndex(i)}><img src={p.src} alt={p.title} loading="lazy"/><span><strong>{p.title}</strong><small>View full photo ↗</small></span></button>)}</div>:<p className={s.empty}>No hospital photographs currently published.</p>}<dialog ref={dialog} className={s.dialog} onClose={()=>setIndex(null)} onCancel={()=>setIndex(null)} onClick={e=>{if(e.target===e.currentTarget)setIndex(null)}}>{index!==null&&photos[index]&&<div className={s.dialogBody}><button type="button" className={s.close} aria-label="Close gallery" onClick={()=>setIndex(null)}>×</button><img src={photos[index].src} alt={photos[index].title}/><div className={s.dialogCaption}><button type="button" aria-label="Previous photograph" onClick={()=>setIndex(i=>(i+photos.length-1)%photos.length)}>←</button><div><strong>{photos[index].title}</strong><p>{photos[index].description}</p></div><button type="button" aria-label="Next photograph" onClick={()=>setIndex(i=>(i+1)%photos.length)}>→</button></div></div>}</dialog></section>
 }

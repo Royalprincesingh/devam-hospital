@@ -1,3 +1,5 @@
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/plus-jakarta-sans';
 import './globals.css';
 import QuickAssistance from '../components/QuickAssistance';
 import {Header,Footer} from '../components/Site';

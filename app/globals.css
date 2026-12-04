@@ -1,6 +1,6 @@
 :root{
-  --font-display:'Avenir Next','SF Pro Display','Segoe UI',system-ui,sans-serif;
-  --font-sans:'SF Pro Text','Segoe UI',system-ui,-apple-system,sans-serif;
+  --font-display:'Outfit Variable','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --font-sans:'Plus Jakarta Sans Variable','SF Pro Text','Segoe UI',system-ui,-apple-system,sans-serif;
   --bg-canvas:#f7fbfe;
   --bg-surface:#ffffff;
   --bg-elevated:#eff7ff;
@@ -21,9 +21,11 @@ body{
   color:#0b1f47;
   font-family:var(--font-sans),system-ui,-apple-system,sans-serif;
   line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:var(--font-display),var(--font-sans),sans-serif}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-family:var(--font-display),var(--font-sans),sans-serif}
 a{color:inherit;text-decoration:none}
 a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0e5ec8;outline-offset:3px}
 img{display:block;max-width:100%;object-fit:cover}
