@@ -24,8 +24,8 @@
 .formHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .formHead h3{font-size:19px;color:#0b1f47}
 .mediaFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.mediaFields label,.editBody label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#122852}
-.mediaFields input,.mediaFields select,.editBody input,.editBody select{padding:10px 12px;border:1px solid #bfd1e8;background:#fff;border-radius:10px;font:inherit;font-weight:400;color:#0b1f47}
+.mediaFields label,.editBody label,.mediaForm>label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#122852}
+.mediaFields input,.mediaFields select,.editBody input,.editBody select,.mediaForm>label input{padding:10px 12px;border:1px solid #bfd1e8;background:#fff;border-radius:10px;font:inherit;font-weight:400;color:#0b1f47}
 .uploadRow{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
 .fileLabel{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#122852}
 .fileLabel input{font-size:13px}
@@ -51,4 +51,6 @@
 .dangerBtn{background:#fff1f2;border-color:#f2b8c0;color:#a51228}
 .uploadBtn:hover,.secBtn:hover,.warnBtn:hover,.dangerBtn:hover{filter:brightness(.97)}
 @media(max-width:1000px){.mediaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.mediaFields,.mediaGrid{grid-template-columns:1fr}.adminTabs button{width:100%;justify-content:space-between}}
+.form input:not([type=checkbox]):focus,.form select:focus,.login input:focus,.toolbar input:focus,.toolbar select:focus{outline:none;border-color:#0068ed;box-shadow:0 0 0 3px rgba(0,104,237,.14)}
+.tableWrap tbody tr:hover td{background:#f8fbff}
+@media(max-width:650px){.mediaFields,.mediaGrid{grid-template-columns:1fr}.mediaForm,.mediaCard{min-width:0}.fileLabel input{max-width:100%}.cardActions>*{min-height:40px;flex:1 1 auto}.adminTabs button{width:100%;justify-content:space-between}}

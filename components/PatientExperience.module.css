@@ -55,10 +55,12 @@
 .checkItems input:checked+span{color:#455e7f}
 .reset{justify-self:start;border:0;background:none;color:#0068ed;text-decoration:underline;padding:6px}
 .photoGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.photoGrid button{cursor:zoom-in;display:block;position:relative;border:1px solid #dee8f4;border-radius:20px;overflow:hidden;background:#ecf2fa;text-align:left;padding:0;font:inherit;color:#0b1f47}
-.photoGrid img{width:100%;height:clamp(220px,24vw,360px);object-fit:contain;transition:transform .3s}
-.photoGrid button:hover img{transform:scale(1.035)}
-.photoGrid button>span{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#fff;position:relative}
+.photoGrid button{cursor:zoom-in;display:block;position:relative;border:1px solid #dee8f4;border-radius:20px;overflow:hidden;background:#0e223d;text-align:left;padding:0;font:inherit;color:#0b1f47}
+.photoFrame{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#0e223d}
+.photoBlur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) saturate(1.15) brightness(.86);transform:scale(1.18);pointer-events:none}
+.photoMain{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.photoGrid button:hover .photoMain{transform:scale(1.03)}
+.photoCaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#fff;position:relative}
 .photoGrid small{color:#0068ed;font-size:12px}
 .dialog{padding:0;border:0;background:#fff;width:min(92vw,900px);max-height:90vh;border-radius:20px;overflow:auto;color:#0b1f47;margin:auto}
 .dialog::backdrop{background:#081c44c9}
@@ -77,13 +79,12 @@
    Full, uncropped originals remain available in the photo viewer. */
 @media(max-width:650px){
   .photoGrid{grid-template-columns:minmax(0,1fr);gap:16px}
-  .photoGrid button{width:100%;min-width:0;border-radius:16px;background:#fff}
-  .photoGrid button>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;max-height:440px}
-  .photoGrid button:nth-child(2)>img{aspect-ratio:4/3;object-position:center 54%}
-  .photoGrid button:hover img{transform:none}
-  .photoGrid button>span{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:14px 12px}
-  .photoGrid button>span strong{flex:1;min-width:0;font-size:16px;line-height:1.3}
-  .photoGrid button>span small{font-size:12px;white-space:nowrap;font-weight:650}
+  .photoGrid button{width:100%;min-width:0;border-radius:16px;background:#0e223d}
+  .photoFrame{aspect-ratio:4/3}
+  .photoGrid button:hover .photoMain{transform:none}
+  .photoCaption{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:14px 12px}
+  .photoCaption strong{flex:1;min-width:0;font-size:16px;line-height:1.3}
+  .photoCaption small{font-size:12px;white-space:nowrap;font-weight:650}
   .dialog{width:94vw;max-height:90dvh;border-radius:16px}
   .dialogBody>img{width:100%;height:auto;max-height:65dvh;object-fit:contain}
   .close{z-index:2}

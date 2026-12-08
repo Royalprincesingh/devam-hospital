@@ -15,6 +15,6 @@ if(keys.some(k=>new RegExp('^\\s*(?:export\\s+)?'+k+'\\s*=', 'm').test(old))){co
 const dir=path.join(homedir(),'.devam-hospital-data');
 await mkdir(dir,{recursive:true,mode:0o700});
 const password=randomBytes(24).toString('base64url');
-const values={ADMIN_USERNAME:'admin',ADMIN_PASSWORD:password,ADMIN_SESSION_SECRET:randomBytes(32).toString('hex'),APPOINTMENT_DATA_KEY:randomBytes(32).toString('hex'),APPOINTMENT_DATA_DIR:dir};
+const values={MONGODB_URI:'mongodb://127.0.0.1:27017/devam_hospital',MONGODB_DB:'devam_hospital',ADMIN_USERNAME:'admin',ADMIN_PASSWORD:password,ADMIN_SESSION_SECRET:randomBytes(32).toString('hex'),APPOINTMENT_DATA_KEY:randomBytes(32).toString('hex'),APPOINTMENT_DATA_DIR:dir};
 await writeFile(file,old+'\n'+Object.entries(values).map(([k,v])=>k+'='+JSON.stringify(v)).join('\n')+'\n',{mode:0o600});await chmod(file,0o600);
 console.log('Admin username: admin\nAdmin password: '+password+'\nSave this password securely. Do not commit or share .env.local.\nRestart Next.js, then open /admin.');

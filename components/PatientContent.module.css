@@ -26,3 +26,10 @@
  .actions :global(.btn){flex:1 1 145px}
  .photos img{height:auto;aspect-ratio:4/3;object-fit:cover}
 }
+.icon{transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s}
+.card:hover .icon{transform:scale(1.08) rotate(-3deg);background:#d5eafe}
+.steps article{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,border-color .22s}
+.steps article:hover{transform:translateY(-4px);border-color:#82b7f5;box-shadow:0 14px 28px rgba(11,31,71,.08)}
+.emergencyIcon{animation:emergFloat 3.4s ease-in-out infinite}
+@keyframes emergFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.steps article,.icon{transition:none}.steps article:hover,.card:hover .icon{transform:none}.emergencyIcon{animation:none}}

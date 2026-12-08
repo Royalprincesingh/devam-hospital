@@ -5,7 +5,7 @@ export const runtime='nodejs';
 export const dynamic='force-dynamic';
 
 export async function GET(req){
- if(!authorized(req))return reply({error:'Sign in required.'},401);
+ if(!(await authorized(req)))return reply({error:'Sign in required.'},401);
  try{
   const {gallery}=await getPublicContent();
   return reply({gallery});
@@ -15,7 +15,7 @@ export async function GET(req){
 }
 
 export async function POST(req){
- if(!authorized(req))return reply({error:'Sign in required.'},401);
+ if(!(await authorized(req)))return reply({error:'Sign in required.'},401);
  if(!sameOrigin(req))return reply({error:'Invalid request origin.'},403);
  try{
   const form=await req.formData();
@@ -31,7 +31,7 @@ export async function POST(req){
 }
 
 export async function PATCH(req){
- if(!authorized(req))return reply({error:'Sign in required.'},401);
+ if(!(await authorized(req)))return reply({error:'Sign in required.'},401);
  if(!sameOrigin(req))return reply({error:'Invalid request origin.'},403);
  try{
   const form=await req.formData();
@@ -50,7 +50,7 @@ export async function PATCH(req){
 }
 
 export async function DELETE(req){
- if(!authorized(req))return reply({error:'Sign in required.'},401);
+ if(!(await authorized(req)))return reply({error:'Sign in required.'},401);
  if(!sameOrigin(req))return reply({error:'Invalid request origin.'},403);
  let v;
  try{v=await body(req)}catch{return reply({error:'Invalid request.'},400)}

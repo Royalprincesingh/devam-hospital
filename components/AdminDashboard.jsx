@@ -18,8 +18,12 @@ async function api(path,method='GET',body){
   credentials:'same-origin',
   ...(body?(isForm?{body}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}):{})
  });
- const v=await r.json();
- if(!r.ok)throw Object.assign(new Error(v.error||'Request failed.'),{status:r.status});
+ const raw=await r.text();
+ let v={};
+ if(raw){
+  try{v=JSON.parse(raw)}catch{v={error:r.ok?'Invalid server response.':'Server error ('+r.status+').'}}
+ }
+ if(!r.ok)throw Object.assign(new Error(v.error||'Request failed ('+r.status+').'),{status:r.status});
  return v;
 }
 
@@ -337,9 +341,47 @@ function GalleryManager({gallery,busy,setBusy,setError,setNotice,reload}){
  </div>;
 }
 
+function PasswordManager({busy,setBusy,setError,setNotice}){
+ const [currentPassword,setCurrentPassword]=useState('');
+ const [newPassword,setNewPassword]=useState('');
+ const [confirmPassword,setConfirmPassword]=useState('');
+
+ async function handleReset(e){
+  e.preventDefault();
+  setError('');setNotice('');
+  if(newPassword!==confirmPassword){
+   setError('New password and confirm password do not match.');
+   return;
+  }
+  setBusy(true);
+  try{
+   await api('/api/admin/password','POST',{currentPassword,newPassword});
+   setCurrentPassword('');setNewPassword('');setConfirmPassword('');
+   setNotice('Admin password updated successfully.');
+  }catch(err){setError(err.message)}finally{setBusy(false)}
+ }
+
+ return <form className={s.mediaForm} onSubmit={handleReset} style={{maxWidth:'520px'}}>
+  <div className={s.formHead}>
+   <h3>Reset Admin Password</h3>
+   <span className={s.muted}>Minimum 6 characters</span>
+  </div>
+  <label>Current Password<input type="password" required autoComplete="current-password" value={currentPassword} onChange={e=>setCurrentPassword(e.target.value)}/></label>
+  <label>New Password<input type="password" required minLength={6} maxLength={128} autoComplete="new-password" value={newPassword} onChange={e=>setNewPassword(e.target.value)}/></label>
+  <label>Confirm New Password<input type="password" required minLength={6} maxLength={128} autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)}/></label>
+  <div className={s.actions}>
+   <button type="submit" className="btn" disabled={busy}>{busy?'Updating…':'Update Password'}</button>
+  </div>
+ </form>;
+}
+
 export default function AdminDashboard(){
  const [auth,setAuth]=useState('loading');
  const [tab,setTab]=useState('appointments');
+ useEffect(()=>{
+  const param=new URLSearchParams(window.location.search).get('tab');
+  if(param==='doctors'||param==='gallery'||param==='appointments')setTab(param);
+ },[]);
  const [rows,setRows]=useState([]);
  const [doctors,setDoctors]=useState([]);
  const [gallery,setGallery]=useState([]);
@@ -390,8 +432,11 @@ export default function AdminDashboard(){
   setBusy(true);
   try{
    await api('/api/admin/session','DELETE');
-   setRows([]);setDoctors([]);setGallery([]);setQuery('');setAuth('no');setError('');setNotice('');
-  }catch(e){setError(e.message)}finally{setBusy(false)}
+  }catch{
+   // Clear client session state even if the network request fails.
+  }finally{
+   setRows([]);setDoctors([]);setGallery([]);setQuery('');setAuth('no');setError('');setNotice('');setBusy(false);
+  }
  }
 
  async function update(row,status){
@@ -410,7 +455,7 @@ export default function AdminDashboard(){
 
  if(auth==='loading')return <p role="status">Loading reception dashboard…</p>;
  if(auth==='unavailable')return <section className={s.login}><h2>Dashboard unavailable</h2><p role="alert">{error}</p><button className="btn" onClick={load}>Retry</button><button className="btn outline" onClick={logout}>Sign out</button></section>;
- if(auth==='no')return <form className={s.login} onSubmit={login}><p className={s.kicker}>AUTHORIZED STAFF ONLY</p><h2>Reception &amp; Media Admin</h2><label>Username<input autoComplete="username" required value={username} onChange={e=>setUsername(e.target.value)}/></label><label>Password<input autoComplete="current-password" type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p className={s.error} role="alert">{error}</p>}<button className="btn" disabled={busy}>{busy?'Signing in…':'Sign in'}</button></form>;
+ if(auth==='no')return <form className={s.login} onSubmit={login}><p className={s.kicker}>AUTHORIZED STAFF ONLY</p><h2>Reception &amp; Media Admin</h2><label>Username<input autoComplete="username" required value={username} onChange={e=>setUsername(e.target.value)} placeholder="admin"/></label><label>Password<input autoComplete="current-password" type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label><p className={s.muted}>Initial login: <strong>admin</strong> / <strong>admin123</strong> (reset inside after login)</p>{error&&<p className={s.error} role="alert">{error}</p>}<button className="btn" disabled={busy}>{busy?'Signing in…':'Sign in'}</button></form>;
 
  return <section className={s.dashboard}>
   <div className={s.adminHead}>
@@ -429,6 +474,7 @@ export default function AdminDashboard(){
    <button type="button" aria-pressed={tab==='appointments'} onClick={()=>{setTab('appointments');setError('');setNotice('')}}>Appointments <span>{rows.length}</span></button>
    <button type="button" aria-pressed={tab==='doctors'} onClick={()=>{setTab('doctors');setError('');setNotice('')}}>Doctor Photos &amp; Roster <span>{doctors.length}</span></button>
    <button type="button" aria-pressed={tab==='gallery'} onClick={()=>{setTab('gallery');setError('');setNotice('')}}>Hospital Gallery <span>{gallery.length}</span></button>
+   <button type="button" aria-pressed={tab==='password'} onClick={()=>{setTab('password');setError('');setNotice('')}}>Reset Password</button>
   </nav>
 
   {notice&&<p className={s.success} role="status">{notice}</p>}
@@ -443,5 +489,6 @@ export default function AdminDashboard(){
 
   {tab==='doctors'&&<DoctorManager doctors={doctors} busy={busy} setBusy={setBusy} setError={setError} setNotice={setNotice} reload={load}/>}
   {tab==='gallery'&&<GalleryManager gallery={gallery} busy={busy} setBusy={setBusy} setError={setError} setNotice={setNotice} reload={load}/>}
+  {tab==='password'&&<PasswordManager busy={busy} setBusy={setBusy} setError={setError} setNotice={setNotice}/>}
  </section>;
 }

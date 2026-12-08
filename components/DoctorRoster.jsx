@@ -78,11 +78,13 @@ export function DoctorRoster({searchable=false,featuredOnly=false}){
  useEffect(()=>{
   let active=true;
   fetch('/api/media/content',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
-   if(active&&data&&Array.isArray(data.doctors))setList(data.doctors);
+   if(active&&data&&Array.isArray(data.doctors)){
+    setList(Array.from(new Map(data.doctors.map(d=>[d.id,d])).values()));
+   }
   }).catch(()=>{});
   return()=>{active=false};
  },[]);
  if(featuredOnly)return <HomeDoctorShowcase list={list}/>;
  const items=list.filter(d=>[d.name,d.specialty,d.qualification].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
- return <div className={s.roster}>{list.some(d=>!d.verified)&&<p className={s.note}>Provisional hospital-supplied roster. Names, qualifications and availability are subject to hospital confirmation. Please call reception before booking.</p>}{searchable&&<div className={s.search}><label htmlFor="doctor-roster-search">Search doctor or specialty</label><input id="doctor-roster-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Name or specialty"/><span aria-live="polite">{items.length} doctors</span></div>}<div className={s.grid}>{items.map(doctor=><DoctorCard key={doctor.id} doctor={doctor}/>)}</div>{items.length===0&&<p className={s.note}>No matching doctors. <button type="button" onClick={()=>setQ('')}>Clear search</button></p>}</div>
+ return <div className={s.roster}>{list.some(d=>!d.verified)&&<p className={s.note}>Provisional hospital-supplied roster. Names, qualifications and availability are subject to hospital confirmation. Please call reception before booking.</p>}{searchable&&<div className={s.search}><label htmlFor="doctor-roster-search">Search doctor or specialty</label><input id="doctor-roster-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Name or specialty"/><span aria-live="polite">{items.length} doctors</span><Link href="/admin?tab=doctors" className={s.panelLink}>Upload / Manage Photos <Icon name="arrow" size={14}/></Link></div>}<div className={s.grid}>{items.map(doctor=><DoctorCard key={doctor.id} doctor={doctor}/>)}</div>{items.length===0&&<p className={s.note}>No matching doctors. <button type="button" onClick={()=>setQ('')}>Clear search</button></p>}</div>
 }
